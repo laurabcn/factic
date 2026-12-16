@@ -8,6 +8,7 @@ declare(strict_types=1);
  *
  * @param array<string, float> $pesos client => pes
  * @return array<string, int> client => unitats
+ * @throws InvalidArgumentException si la suma dels pesos no és positiva
  */
 function repartir(int $total, array $pesos): array
 {
@@ -16,6 +17,11 @@ function repartir(int $total, array $pesos): array
     }
 
     $suma = array_sum($pesos); // normalitzar (0.33 * 3 = 0.99)
+
+    if ($suma <= 0) {
+        throw new InvalidArgumentException('La suma dels pesos ha de ser positiva');
+    }
+
     $resultat = [];
     $decimals = [];
 
