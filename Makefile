@@ -1,6 +1,6 @@
 .PHONY: build install test shell clean
 IMAGE := factic-php
-RUN := docker run --rm -v "$(CURDIR)":/app $(IMAGE)
+RUN := docker run --rm --user $$(id -u):$$(id -g) -v "$(CURDIR)":/app $(IMAGE)
 
 build:
 	docker build -t $(IMAGE) .
@@ -15,4 +15,4 @@ shell: build
 	docker run --rm -it -v "$(CURDIR)":/app $(IMAGE) sh
 
 clean:
-	rm -rf vendor composer.lock .phpunit.cache
+	rm -rf vendor .phpunit.cache
