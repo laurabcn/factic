@@ -69,6 +69,14 @@ final class RepartirTest extends TestCase
         $this->assertSame(['A' => 10, 'B' => 0], repartir(10, ['A' => 1.0, 'B' => 0.0]));
     }
 
+    #[Test]
+    public function pesos_que_sumen_zero_llancen_excepcio(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        repartir(10, ['A' => 0.0, 'B' => 0.0, 'C' => 0.0]);
+    }
+
     /** La suma sempre ha de quadrar amb el total, sigui quin sigui el cas. */
     #[Test]
     #[DataProvider('casos')]
@@ -87,6 +95,7 @@ final class RepartirTest extends TestCase
     {
         return [
             'tres iguals'           => [10, ['A' => 0.33, 'B' => 0.33, 'C' => 0.33]],
+            'un client amb pes zero' => [10, ['A' => 1.0, 'B' => 0.0]],
             'set clients'           => [100, array_fill_keys(range('A', 'G'), 1 / 7)],
             'total petit'           => [1, ['A' => 0.4, 'B' => 0.35, 'C' => 0.25]],
             'molts productes'       => [30000, ['A' => 0.123, 'B' => 0.456, 'C' => 0.421]],
