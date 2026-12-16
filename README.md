@@ -18,7 +18,7 @@ Els tests s'executen dins de Docker, així que només cal tenir
 make test
 ```
 
-Aquesta comanda construeix la imatge (PHP 8.3 + Composer), instal·la les
+Aquesta comanda construeix la imatge (PHP 8.5 + Composer), instal·la les
 dependències i executa PHPUnit 11 sobre `RepartirTest.php`.
 
 ### Altres comandes
@@ -32,7 +32,7 @@ dependències i executa PHPUnit 11 sobre `RepartirTest.php`.
 
 ### Sense Docker
 
-Amb PHP >= 8.3 i Composer instal·lats en local:
+Amb PHP >= 8.5 i Composer instal·lats en local:
 
 ```sh
 composer install
